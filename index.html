@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekipman Sitesi + Profil</title>
+
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-color:#111;
+}
+
+nav{
+  background:#333;
+  color:#fff;
+  padding:15px;
+  font-size:20px;
+}
+
+.container{
+  width:90%;
+  margin:auto;
+  padding:20px;
+}
+
+.profile-box{
+  background-size:cover;
+  background-position:center;
+  border-radius:12px;
+  padding:20px;
+  display:flex;
+  gap:20px;
+  align-items:center;
+  margin-bottom:25px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.3);
+}
+
+.profile-overlay{
+  background:rgba(0,0,0,0.6);
+  width:100%;
+  height:100%;
+  display:flex;
+  gap:20px;
+  align-items:center;
+  padding:20px;
+  border-radius:12px;
+}
+
+.profile-box img{
+  width:120px;
+  height:120px;
+  border-radius:12px;
+  object-fit:cover;
+  border:2px solid #66c0f4;
+}
+
+.profile-info h2{color:white;margin:0;}
+.profile-info p{color:#c7d5e0;}
+
+.socials a{
+  display:inline-block;
+  margin-right:8px;
+  margin-top:5px;
+  padding:6px 10px;
+  border-radius:6px;
+  text-decoration:none;
+  color:#fff;
+}
+.instagram{background:#E1306C;}
+.tiktok{background:#000;}
+.youtube{background:#FF0000;}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:15px;
+}
+
+.card{
+  background:#fff;
+  padding:15px;
+  border-radius:10px;
+  transition:0.25s;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.card:hover{transform:scale(1.05);}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+button{
+  background:#333;
+  color:#fff;
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:5px;
+  margin-top:8px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav>💻 Ekipman Sitesi</nav>
+
+<div class="container">
+
+<div class="profile-box" id="profileBox">
+<div class="profile-overlay">
+<img src="https://i.imgur.com/1X4WZ1X.png">
+
+<div class="profile-info">
+<h2>Kullanıcı Adı</h2>
+<p>Bio buraya</p>
+
+<div class="socials">
+<a class="instagram" href="#">Instagram</a>
+<a class="tiktok" href="#">TikTok</a>
+<a class="youtube" href="#">YouTube</a>
+</div>
+
+</div></div></div>
+
+<div id="products" class="grid"></div>
+
+</div>
+
+<script>
+
+const SITE_BG = "BURAYA_SITE_BG";
+const PROFILE_BG = "BURAYA_PROFILE_BG";
+
+if(SITE_BG!=="BURAYA_SITE_BG"){
+document.body.style.backgroundImage=`url('${SITE_BG}')`;
+}
+
+if(PROFILE_BG!=="BURAYA_PROFILE_BG"){
+document.getElementById("profileBox").style.backgroundImage=`url('${PROFILE_BG}')`;
+}
+
+const products=[
+{name:"Logitech G102",image:"https://upload.wikimedia.org/wikipedia/commons/5/5e/Computer_mouse.jpg",link:"#"},
+{name:"Razer BlackWidow",image:"https://upload.wikimedia.org/wikipedia/commons/6/6b/Computer_keyboard.jpg",link:"#"},
+{name:"HyperX Cloud II",image:"https://upload.wikimedia.org/wikipedia/commons/3/3f/Headphones.jpg",link:"#"}
+];
+
+const area=document.getElementById("products");
+products.forEach(p=>{
+area.innerHTML+=`
+<div class="card">
+<img src="${p.image}">
+<h3>${p.name}</h3>
+<a href="${p.link}" target="_blank"><button>Satın Al</button></a>
+</div>`;
+});
+
+</script>
+
+</body>
+</html>
